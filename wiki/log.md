@@ -4,7 +4,7 @@
 
 **Sources**: SKILLS.md
 
-**Last updated**: 2026-07-23
+**Last updated**: 2026-07-26
 
 ---
 
@@ -142,3 +142,14 @@
 - **Coherence scan**: all 16 content pages citing `api.md`/`fullspec.html` were checked against the updated sources — no contradictions found (Dimension `instance` behaviour, value ordering/row-major, the three `status` forms, role keys `time`/`geo`/`metric`, link/unit/note sections, embedded responses). The wiki's "classification is a Toolkit convention only" note (`dimensions.md`) remains consistent with both sources.
 - **Source-footer accuracy correction**: `log.md` now records `fullspec.html` as 2026-07-04 (was 2024-05-24 in the 2026-07-23 Lint entry); the lint's source/footer-accuracy claim had gone stale.
 - **No changes** to `index.md` (no new pages created; existing entries remain accurate).
+
+## 2026-07-26
+
+- **Re-ingested raw/tools.html** (new version; source footer "Last update: 2026-07-26").
+- **Added new entry**:
+  - **JSON-stat C#** (`https://github.com/jsonstat/csharp`) — a C# library for working with JSON-stat (by Xavier Badosa; Apache 2.0; v. 2.0). It sits in the source's left column between JSON-stat Go and the JavaScript Utilities Suite (`id="jsc"`) but had not been captured by any prior pass, introducing a new C# language category. With this addition the wiki now covers all 16 active programming libraries in the source (the prior count of 15, recorded on 2026-07-23, had omitted C#).
+- **Updated pages**:
+  - `wiki/programming-libraries.md` — added a new "C# Library" section (after the Go Library, mirroring the source column order); expanded the overview paragraph to list C#; bumped date to 2026-07-26.
+  - `wiki/tools-ecosystem.md` — added a "C#" subsection under Programming Libraries (after Go); bumped date to 2026-07-26.
+  - `wiki/index.md` — bumped date to 2026-07-26 (no new pages created; existing entries remain accurate).
+- **No changes** to the other 15 programming libraries or the 21 end-user tools — their metadata is unchanged versus the 2026-07-18 version. The commented-out CLI block in the source remains omitted.

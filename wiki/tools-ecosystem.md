@@ -4,7 +4,7 @@
 
 **Sources**: raw/tools.html
 
-**Last updated**: 2026-07-23
+**Last updated**: 2026-07-26
 
 ---
 
@@ -99,6 +99,14 @@
 
 - **JSON-stat Go** - Go library for working with JSON-stat (source: tools.html)
   - Website: https://github.com/jsonstat/go
+  - Author: Xavier Badosa
+  - License: Apache License, Version 2.0
+  - Compatibility: v. 2.0
+
+### C#
+
+- **JSON-stat C#** - C# library for working with JSON-stat (source: tools.html)
+  - Website: https://github.com/jsonstat/csharp
   - Author: Xavier Badosa
   - License: Apache License, Version 2.0
   - Compatibility: v. 2.0
