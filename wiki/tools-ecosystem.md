@@ -4,7 +4,7 @@
 
 **Sources**: raw/tools.html
 
-**Last updated**: 2026-07-26
+**Last updated**: 2026-12-19
 
 ---
 
@@ -113,7 +113,7 @@
 
 ### TypeScript / Rust / WebAssembly
 
-- **jsonstat-validator** - Semantic validator library (polyglot TypeScript + Rust/Wasm) that enforces the cross-field cube invariants the [[schema|JSON Schemas]] cannot express, with a stable, versioned error-code vocabulary. It is the *developer tool*; do not confuse it with the end-user **JSON-stat Validator** web app at `/format/validator/`, which uses this package under the hood (see [[validator]]) (source: tools.html)
+- **jsonstat-validator** - Semantic validator library (polyglot TypeScript + Rust/Wasm) that enforces the cross-field cube invariants the [[schema|JSON Schemas]] cannot express, with a stable, versioned error-code vocabulary. It is the *developer tool*; do not confuse it with the end-user **JSON-stat Validator** web app at `/format/validator/`, which uses this package under the hood (see [[validator]])
   - Website: https://github.com/jsonstat/validator
   - Author: Xavier Badosa
   - License: Apache License, Version 2.0
@@ -132,7 +132,7 @@
 
 ### Authoring Tools
 
-- **JSON-stat builder** - Browser-based tool for creating JSON-stat datasets interactively. Instead of hand-writing the verbose, error-prone JSON-stat format, you describe your data through a step-by-step wizard — defining dimensions, categories, and roles to model a proper statistical cube, then feeding it numbers from a spreadsheet, a CSV, a tidy one-row-per-observation format, or by hand — and get back a valid, ready-to-publish dataset document to copy or download. Each result is checked with the official, fully-offline JSON-stat tooling, so exports are guaranteed valid (source: tools.html)
+- **JSON-stat Builder** - Browser-based tool for creating JSON-stat datasets interactively. Instead of hand-writing the verbose, error-prone JSON-stat format, you describe your data through a step-by-step wizard — defining dimensions, categories, and roles to model a proper statistical cube, then feeding it numbers from a spreadsheet, a CSV, a tidy one-row-per-observation format, or by hand — and get back a valid, ready-to-publish dataset document to copy or download. Each result is checked with the official, fully-offline JSON-stat tooling, so exports are guaranteed valid (source: tools.html)
   - Website: https://jsonstat.com/builder/
 
 ### Conversion Tools
@@ -140,36 +140,53 @@
 End-user (browser/CLI) conversion tools. For programmatic conversion to columnar and open-data formats (Arrow, Parquet, DuckDB, Polars, CSV-stat, Frictionless Data Package, CSVW), see the **jsonstat-io** library under Programming Libraries above and [[programming-libraries]].
 
 - **From JSON-stat API to JSON/CSV API** - Converts dataset API URLs to JSON or CSV format (source: tools.html)
+  - Website: https://jsonstat.com/api/
 - **From JSON-stat dataset to Excel** - Downloads dataset information as Excel file (source: tools.html)
+  - Website: https://jsonstat.com/excel/
 - **From CSV-stat to Excel** - Imports a CSV-stat into an Excel Workbook using a set of Power Query (M) queries (source: tools.html)
   - Website: https://github.com/jsonstat/csv#importing-csv-stat-into-excel
 - **JSON-stat CSV Exporter** - Converts local JSON-stat dataset to CSV (source: tools.html)
+  - Website: https://json-stat.org/format/exporter/
 - **JSON-stat CSV Batch Exporter** - Batch converts multiple datasets to CSV (source: tools.html)
+  - Website: https://json-stat.org/format/exporter/batch/
 - **JSON-stat CSV Importer** - Converts CSV to JSON-stat (source: tools.html)
+  - Website: https://json-stat.org/format/importer/
 - **JSON-stat Command Line Conversion Tools** - Command line conversion supporting JSON, CSV, and SDMX-JSON (source: tools.html)
+  - Website: https://www.npmjs.com/package/jsonstat-conv
 
 ### Viewing and Filtering Tools
 
 - **JSON-stat WebMCP Explorer** - Fetch any JSON-stat endpoint and browse its data through a web interface or natural language using a WebMCP-enabled browser (may require enabling experimental features in Chrome and installing a WebMCP extension) (source: tools.html)
   - Website: https://jsonstat.com/webmcp/
 - **JSON-stat Subsetter** - Retrieve, view, filter, and save subsets of JSON-stat/CSV-stat/SDMX-JSON datasets (source: tools.html)
+  - Website: https://jsonstat.com/subsetter/
 - **JSON-stat Explorer** - View and filter JSON-stat queries or pasted JSON-stat content (source: tools.html)
+  - Website: https://jsonstat.com/explorer/
 - **Idescat JSON-stat Viewer** - Fully interactive table viewer for dataset queries (source: tools.html)
+  - Website: https://www.idescat.cat/dev/api/taules/visor/?lang=en
 - **JSON-stat Viewer** - View contents of JSON-stat queries of any kind (source: tools.html)
+  - Website: https://json-stat.org/format/viewer/
 - **JSON-stat Table Browser** - Browse contents in tabular form (source: tools.html)
+  - Website: https://json-stat.org/format/browser/
 - **JSON-stat Input Table Browser** - Browse pasted JSON-stat or SDMX-JSON text in tabular form (source: tools.html)
+  - Website: https://json-stat.org/format/browser/input/
 
 ### Validation Tools
 
-- **JSON-stat Validator** - End-user web app to validate JSON-stat 2.0 documents or queries. It is powered by the jsonstat-validator developer tool under the hood (see Programming Libraries above and [[validator]]) (source: tools.html)
+- **JSON-stat Validator** - End-user web app to validate JSON-stat 2.0 documents or queries (source: tools.html). It is powered by the jsonstat-validator developer tool under the hood (see Programming Libraries above and [[validator]])
+  - Website: https://json-stat.org/format/validator/
 - **Official JSON Schemas** - JSON Schema 2020-12 definitions (general, dataset, collection, dimension) usable with any compliant validator; vendored in this repo's `raw/schema/` (see [[schema]])
 
 ### Specialized Tools
 
 - **Eurostat's Swiss Army Knife** - Browse, filter, convert, and download Eurostat datasets (source: tools.html)
+  - Website: https://jsonstat.com/eurostat/
 - **JSON-stat Web Data Connector for Tableau** - Import datasets into Tableau (source: tools.html)
+  - Website: https://jsonstat.com/tableau/
 - **Power BI custom connector** - Import datasets into Power BI (source: tools.html)
+  - Website: https://github.com/eurostat/PowerBI-connector
 - **Free Power Query (M) generator** - Generate Power Query scripts for PowerBI/Excel from PXWeb API (source: tools.html)
+  - Website: https://stat.qumio.com/
 
 ### Knowledge Base
 

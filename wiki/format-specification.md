@@ -4,7 +4,7 @@
 
 **Sources**: raw/fullspec.html
 
-**Last updated**: 2026-07-23
+**Last updated**: 2026-12-19
 
 ---
 
@@ -61,24 +61,35 @@ Required property containing data sorted according to dataset dimensions (source
 ### status
 Optional property for observation-level metadata (source: fullspec.html):
 - Array of the same length as `value` assigns status by position
-- String assigns the same status to all data (recommended form for uniform status)
+- String assigns the same status to all data
 - Object provides status for specific cells
 
 > **Deprecated:** Assigning a single uniform status via an array of size 1 is deprecated and may result in validation errors; use the string form instead.
 
 ## Dimension Structure
 
-Each dimension ID object contains:
-- **category** - Describes possible values of the dimension
-- **index** - Orders categories (array or object mapping IDs to positions)
-- **label** - Short descriptive text (string)
-- **child** - Hierarchical relationships between categories (object)
-- **coordinates** - Geographic coordinates for geo role dimensions (source: fullspec.html)
+The `dimension` object has a two-level structure (source: fullspec.html):
+
+- The **dimension object** is keyed by the dimension IDs appearing in the `id` array; there must be one and only one dimension ID object for every dimension in the `id` array.
+- Each dimension ID object contains a **category** object (which describes the possible values of the dimension) and an optional **label** (short descriptive text, string).
+- The **category** object holds the category metadata listed in the next section.
+
+Example from the spec:
+
+```json
+"dimension": {
+  "sex": {
+    "category": {
+      "index": ["M", "F", "T"]
+    }
+  }
+}
+```
 
 ## Category Properties
 
-Categories can have:
-- **index** - Category IDs and their order
+The category object can have:
+- **index** - Category IDs and their order (array, or object mapping IDs to positions)
 - **label** - Descriptive text for each category ID
 - **child** - Hierarchical relationships (parent ID maps to array of child IDs)
 - **coordinates** - Longitude/latitude for geo role categories

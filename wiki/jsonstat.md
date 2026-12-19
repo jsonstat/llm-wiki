@@ -4,7 +4,7 @@
 
 **Sources**: raw/fullspec.html, raw/tools.html
 
-**Last updated**: 2026-05-20
+**Last updated**: 2026-12-19
 
 ---
 
@@ -36,7 +36,7 @@ Supports multiple [[response-classes]]:
 - **Dataset** - Single dataset responses
 - **Dimension** - Dimension-only responses
 - **Collection** - References to multiple items
-- **Bundle** - Pre-2.0 format with multiple datasets (deprecated) (source: fullspec.html)
+- **Bundle** - Pre-2.0 format with multiple datasets, superseded by the collection class in 2.0 (source: fullspec.html)
 
 ### Rich Metadata
 Includes comprehensive metadata through:

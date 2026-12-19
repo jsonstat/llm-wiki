@@ -4,7 +4,7 @@
 
 **Sources**: SKILLS.md
 
-**Last updated**: 2026-07-26
+**Last updated**: 2026-12-19
 
 ---
 
@@ -16,7 +16,7 @@
   - wiki/log.md - Operation log
   - Source summaries: wiki/api-reference.md, wiki/format-specification.md, wiki/tools-ecosystem.md
   - Concept pages: wiki/jsonstat.md, wiki/response-classes.md, wiki/dataset-structure.md, wiki/dimensions.md, wiki/api-methods.md, wiki/properties.md, wiki/sparse-cubes.md, wiki/extensions.md, wiki/links.md, wiki/programming-libraries.md
-- **Wiki-links**: All pages include [[wiki-links]] to related concepts
+- **Wiki-links**: All pages include wiki-links to related concepts
 
 ## 2026-06-23
 
@@ -113,7 +113,7 @@
   2. **[Misattribution — low] `dimensions.md` → "classification" role cited to `fullspec.html`.** The "classification" role originates in the JavaScript Toolkit (`api.md` L248, the `{ role: "classification" }` filter), not the format spec; `fullspec.html`'s `role` section only defines `time`, `geo`, and `metric` as role keys. *Fix*: change the source tag on the "classification Role" subsection (L82–83) from `(source: fullspec.html)` to `(source: api.md)`.
   3. **[Stale — low] 9 pages remain dated `2026-05-20`** (initial creation): `jsonstat.md`, `api-methods.md`, `api-reference.md`, `dataset-structure.md`, `dimensions.md`, `properties.md`, `sparse-cubes.md`, `extensions.md`, `links.md`. No concrete factual drift versus current sources was detected beyond finding #1 (the sources they cite have not been re-versioned), but a refresh pass is recommended whenever these are next edited — especially `api-methods.md`, which must be corrected per finding #1 and should have its date bumped then.
 - **No issues found** in the following dimensions:
-  - **Orphan pages**: none. All 16 content pages receive at least one inbound `[[link]]` from another page (verified via full link-map).
+  - **Orphan pages**: none. All 16 content pages receive at least one inbound wiki-link from another page (verified via full link-map).
   - **Missing concept pages**: none required. Concepts without a dedicated page (`bundle`, `status`, `unit`, `coordinates`, `hierarchy`, `classification`, `constant dimension`) are each covered as subsections of existing pages (`response-classes.md`, `dataset-structure.md`, `dimensions.md`), which matches the wiki's chosen granularity.
   - **Page-format compliance**: all 16 content pages have the required `# Title`, `**Summary**`, `**Sources**`, `**Last updated**`, `---` separator, and `## Related pages` block. `index.md` and `log.md` omit `## Related pages` by design (they are the table of contents and append-only log respectively) — not a violation.
   - **Source/footer accuracy**: wiki/log.md date claims for `fullspec.html` (2024-05-24) and `tools.html` (2026-07-23) match the actual source footers.
@@ -153,3 +153,21 @@
   - `wiki/tools-ecosystem.md` — added a "C#" subsection under Programming Libraries (after Go); bumped date to 2026-07-26.
   - `wiki/index.md` — bumped date to 2026-07-26 (no new pages created; existing entries remain accurate).
 - **No changes** to the other 15 programming libraries or the 21 end-user tools — their metadata is unchanged versus the 2026-07-18 version. The commented-out CLI block in the source remains omitted.
+
+## 2026-12-19
+
+- **Lint pass** — audited all 16 content pages against the raw sources (`fullspec.html`, `api.md`, `tools.html`, `schema/*.json`); 13 findings reported (5 high — factual errors/misattributions, 5 medium — inconsistencies, 3 low). All 13 fixes applied as requested; the fixes are listed in finding order.
+- **Fix 1 — `wiki/dataset-structure.md`** — the `size` section uses the spec's actual example (`"id": ["concept", "area", "year"]` paired with `"size": [1, 36, 12]`, tagged as sourced).
+- **Fix 2 — `wiki/format-specification.md`** — the "Dimension Structure" section listed `index`, `child`, and `coordinates` as contents of the dimension ID object; per the spec those are children of the **category** object, nested one level deeper (the dimension ID object contains `category` and `label`). Rewrote the section to describe the two-level structure, added the spec's `sex`/`category`/`index` example, and aligned the "Category Properties" heading accordingly.
+- **Fix 3 — `wiki/response-classes.md`** — the per-class "Properties" lists were incomplete (Dataset omitted `error`, `href`; Collection omitted `error`, `note`, `source`; Dimension omitted `error`, `href`, `note`, `source`, `updated`) and were tagged `(source: fullspec.html)`, though the spec has no per-class properties table. Completed all three lists from the vendored schema and re-cited each as `(source: schema/dataset.json)`, `(source: schema/collection.json)`, `(source: schema/dimension.json)`; added `raw/schema/` to the page's Sources line and corrected the Overview's required-set summary (every class requires `version` and `class`).
+- **Fix 4 — `wiki/sparse-cubes.md`** — the "API Support" claim that the Toolkit's `Data()` method "works with both forms transparently" was tagged `(source: api.md)`, though `api.md` describes the `value` property as an array and never mentions the object form or any transparent handling. Dropped the tag, as the claim is not supported by the cited source, and removed `raw/api.md` from the page's Sources header (no remaining content is attributed to it).
+- **Fix 5 — `wiki/tools-ecosystem.md`** — the "uses this package under the hood" / "powered by" claims are true but are not stated in `tools.html`, which lists both tools as separate metadata entries without describing any relationship. Moved the `(source: tools.html)` tag on the JSON-stat Validator entry so it attaches only to the sourced sentence (the web app's description), and dropped the tag on the jsonstat-validator entry, whose prose is wiki knowledge rather than a source paraphrase (the metadata sub-bullets remain untagged by convention). `wiki/programming-libraries.md` already has the correct structure (tag on the metadata sentence, causal claim untagged), so it is unchanged.
+- **Fix 6 — `wiki/extensions.md` and `wiki/links.md`** — the two pages gave divergent "Location" lists for the `extension` and `link` properties. Unified both to the spec's three-level list, taken verbatim from the "Parents" row of each property's definition table: Root, Dimension ID, Relation ID array element.
+- **Fix 7 — `wiki/tools-ecosystem.md`** — the End User Tools section gave a "Website:" line for only 4 of its entries, while every Programming Library has one and the source provides a link for each tool. Added the missing website lines to 17 entries, using the URLs exactly as linked in `tools.html`: absolute URLs for external sites (jsonstat.com/api/, jsonstat.com/excel/, npmjs.com/package/jsonstat-conv, idescat.cat, eurostat/PowerBI-connector, stat.qumio.com, jsonstat.com/eurostat/, jsonstat.com/tableau/, jsonstat.com/subsetter/, jsonstat.com/explorer/, json-stat.org/format/...), expanding the source's relative site paths (`/format/viewer/`, `/format/browser/`, `/format/browser/input/`, `/format/exporter/`, `/format/exporter/batch/`, `/format/importer/`, `/format/validator/`) to their absolute forms on the site's own domain (json-stat.org). The "Official JSON Schemas" entry was left without a website line (it references the vendored schema, not an external tool).
+- **Fix 8 — `wiki/dataset-structure.md`** — the "Number of Observations" section presented `n` without noting its provenance. Added a clarification that `n` is a property of the JavaScript Toolkit's jsonstat instance, not of the JSON-stat format (the format expresses category counts via `size`).
+- **Fix 9 — `wiki/jsonstat.md` and `wiki/response-classes.md`** — the wiki called the bundle class "deprecated", but the spec never uses "deprecated" for bundle (its only "deprecated" concerns the single-element `status` array). Replaced with "superseded by the collection class in 2.0" in both pages.
+- **Fix 10 — `wiki/dataset-structure.md` and `wiki/format-specification.md`** — removed the "recommended" framing from the string form of `status`: the spec only says "To assign the same status to all data, a string may be used" and never calls it recommended. Restated the dataset-structure.md bullet as "the spec allows a string to assign the same status to all data", simplified its "String form" heading to "(assigns the same status to all data)", and dropped the "(recommended form for uniform status)" parenthetical from the format-specification.md bullet.
+- **Fix 11 — `wiki/tools-ecosystem.md`** — renamed the "JSON-stat builder" entry to "JSON-stat Builder", matching the source's capitalization in `tools.html`.
+- **Fix 12 — `wiki/dataset-structure.md` and `wiki/api-methods.md`** — added the two nuances from `api.md` that both pages had omitted: the "array of dimension ID/category ID pairs" alternative form of the `dataid` parameter (e.g. `j.Data([["concept", "UNR"], ["area", "GR"], ["year", "2014"]])`), and the note that since version 1.5 `Data()` returns *null* when the dataset has no values.
+- **Fix 13 — `wiki/log.md`** — reworded the two meta-descriptions that wrote the link notation literally (the "Wiki-links" bullet in the 2026-05-20 entry and the "Orphan pages" bullet in the 2026-07-23 Lint entry), replacing the double-bracket syntax with plain "wiki-link(s)" wording.
+- **No changes** to `index.md` (no new pages created; existing entries remain accurate).

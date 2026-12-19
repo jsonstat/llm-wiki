@@ -4,7 +4,7 @@
 
 **Sources**: raw/api.md
 
-**Last updated**: 2026-07-23
+**Last updated**: 2026-12-19
 
 ---
 
@@ -96,7 +96,7 @@ Gets data information from a dataset (source: api.md).
 **Signature**: `Data([dataid] [, status])`
 
 **Parameters**:
-- `dataid` (optional): Integer, array of indices, or object of dimension IDs
+- `dataid` (optional): Integer, array of indices, object of dimension IDs, or array of dimension ID/category ID pairs (e.g. `[["concept", "UNR"], ["area", "GR"]]`)
 - `status` (optional): Boolean - include status (default true)
 
 **Returns**:
@@ -104,6 +104,8 @@ Gets data information from a dataset (source: api.md).
 - Value-status object when dataid is valid and status is true
 - Simple value when dataid is valid and status is false
 - null when dataid is invalid
+
+Note: since version 1.5, `Data()` returns *null* when the dataset has no values (source: api.md).
 
 **Examples**:
 ```javascript

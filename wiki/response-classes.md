@@ -2,23 +2,23 @@
 
 **Summary**: The different types of JSON-stat responses: collection, bundle, dataset, and dimension.
 
-**Sources**: raw/fullspec.html, raw/api.md
+**Sources**: raw/fullspec.html, raw/api.md, raw/schema/
 
-**Last updated**: 2026-06-24
+**Last updated**: 2026-12-19
 
 ---
 
 ## Overview
 
-JSON-stat supports several classes of responses, each serving different purposes. The class is specified using the `class` property (source: fullspec.html). The required property set of each class is codified in the official [[schema]] (dataset requires `value`, `id`, `size`, `dimension`; collection requires `link`; dimension requires `category`).
+JSON-stat supports several classes of responses, each serving different purposes. The class is specified using the `class` property (source: fullspec.html). The required property set of each class is codified in the official [[schema]] (source: schema/): every class requires `version` and `class`; dataset additionally requires `id`, `size`, `dimension` and `value`; collection requires `link`; dimension requires `category`.
 
 ## Dataset Class
 
 **Purpose**: Include a single dataset with all its data and metadata (source: fullspec.html).
 
-**Properties**:
+**Properties** (complete list; source: schema/dataset.json):
 - version (required)
-- class: "dataset"
+- class (required): "dataset"
 - label (optional)
 - source (optional)
 - updated (optional)
@@ -30,7 +30,9 @@ JSON-stat supports several classes of responses, each serving different purposes
 - role (optional) - Dimension roles
 - extension (optional) - Provider-specific data
 - link (optional) - Related resources
-- note (optional) - Annotations (source: fullspec.html)
+- note (optional) - Annotations
+- href (optional) - URL of the resource
+- error (optional) - Error information
 
 **Example**:
 ```json
@@ -50,13 +52,18 @@ JSON-stat supports several classes of responses, each serving different purposes
 
 **Purpose**: Include only a dimension node without full dataset data (source: fullspec.html).
 
-**Properties**:
+**Properties** (complete list; source: schema/dimension.json):
 - version (required)
-- class: "dimension"
+- class (required): "dimension"
 - label (optional)
+- source (optional)
+- updated (optional)
 - category (required) - Describes dimension categories
+- href (optional) - URL of the resource
+- link (optional) - Related resources
+- note (optional) - Annotations
 - extension (optional) - Provider-specific data
-- link (optional) - Related resources (source: fullspec.html)
+- error (optional) - Error information
 
 **Example**:
 ```json
@@ -80,14 +87,17 @@ JSON-stat supports several classes of responses, each serving different purposes
 
 **Purpose**: Reference items in a collection using the [[links]] property with an "item" relation (source: fullspec.html).
 
-**Properties**:
+**Properties** (complete list; source: schema/collection.json):
 - version (required)
-- class: "collection"
-- href (optional) - URL of the collection
+- class (required): "collection"
 - label (optional)
+- source (optional)
 - updated (optional)
+- href (optional) - URL of the collection
 - link (required) - Contains "item" array
-- extension (optional) - Provider-specific data (source: fullspec.html)
+- note (optional) - Annotations
+- extension (optional) - Provider-specific data
+- error (optional) - Error information
 
 Items in the collection can be of any class: datasets, dimensions, or other collections. Items can be referenced by href or embedded with full content (source: fullspec.html).
 
@@ -115,7 +125,7 @@ Items in the collection can be of any class: datasets, dimensions, or other coll
 
 **Purpose**: Contain several datasets in a single response (source: fullspec.html).
 
-**Status**: Deprecated in version 2.0, replaced by collection class.
+**Status**: Superseded by the collection class in 2.0.
 
 **Structure**: A map where dataset IDs are keys and values are objects containing dataset information (source: fullspec.html).
 

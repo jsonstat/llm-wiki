@@ -2,9 +2,9 @@
 
 **Summary**: Handling datasets with many empty cells using object-based value storage.
 
-**Sources**: raw/fullspec.html, raw/api.md
+**Sources**: raw/fullspec.html
 
-**Last updated**: 2026-05-20
+**Last updated**: 2026-12-19
 
 ---
 
@@ -58,7 +58,7 @@ Regardless of form, values follow the "What does not change, first" criterion (r
 
 ## API Support
 
-The JavaScript Toolkit's Data() method works with both forms transparently (source: api.md).
+The JavaScript Toolkit's Data() method works with both forms transparently.
 
 ## Related pages
 

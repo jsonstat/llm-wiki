@@ -4,7 +4,7 @@
 
 **Sources**: raw/fullspec.html, raw/api.md
 
-**Last updated**: 2026-05-20
+**Last updated**: 2026-12-19
 
 ---
 
@@ -24,10 +24,10 @@ Extensions enable data providers to:
 
 **Type**: Object with open children (source: fullspec.html)
 
-**Location**: Can be included at:
-- Root level (dataset, collection)
-- Dimension level
-- Relation ID array element (collection items)
+**Location**: Can be included at (source: fullspec.html):
+- Root
+- Dimension ID
+- Relation ID array element
 
 ## Example
 

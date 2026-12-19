@@ -4,7 +4,7 @@
 
 **Sources**: raw/fullspec.html, raw/api.md
 
-**Last updated**: 2026-05-20
+**Last updated**: 2026-12-19
 
 ---
 
@@ -16,9 +16,10 @@ The link property provides a list of links related to a dataset or dimension, so
 
 **Type**: Object mapping relation IDs to arrays (source: fullspec.html)
 
-**Location**: Can be included at:
-- Root level (dataset, collection, dimension)
-- Relation ID array element (collection items)
+**Location**: Can be included at (source: fullspec.html):
+- Root
+- Dimension ID
+- Relation ID array element
 
 ## IANA Link Relations
 

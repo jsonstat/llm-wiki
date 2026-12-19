@@ -4,7 +4,7 @@
 
 **Sources**: raw/fullspec.html, raw/api.md
 
-**Last updated**: 2026-07-23
+**Last updated**: 2026-12-19
 
 ---
 
@@ -27,7 +27,7 @@ Array containing the number of categories for each dimension (source: fullspec.h
 
 - Type: Array of integers
 - Must have same number of elements and same order as `id`
-- Example: `[1, 12, 36, 2]` means 1 metric, 12 time periods, 36 areas, 2 sexes (source: fullspec.html)
+- Spec example: `"id": ["concept", "area", "year"]` paired with `"size": [1, 36, 12]` (source: fullspec.html)
 
 ### dimension
 Object containing information about each dimension (source: fullspec.html).
@@ -73,7 +73,7 @@ Observation-level metadata (source: fullspec.html).
 
 - Type: Array, string, or object
 - Array (same length as `value`): Assigns status to each value by position
-- String: Assigns the same status to all values (this is the recommended form for uniform status)
+- String: the spec allows a string to assign the same status to all data
 - Object: Provides status for specific cells
 
 **Array form** (one entry per value):
@@ -82,7 +82,7 @@ Observation-level metadata (source: fullspec.html).
 "status": ["a", "m", "a", "a", "p"]
 ```
 
-**String form** (uniform status — the recommended way to assign the same status to all values):
+**String form** (assigns the same status to all data):
 ```json
 "value": [100, 99, 102, 103, 104],
 "status": "e"
@@ -119,11 +119,14 @@ Assigns special roles to dimensions (source: fullspec.html).
 In the JavaScript Toolkit, data can be accessed using:
 - Index: `j.Data(0)` - First observation
 - Array of indices: `j.Data([0, 0, 0])` - First category in each dimension
-- Object of dimension IDs: `j.Data({ "concept": "UNR", "area": "GR", "year": "2014" })` (source: api.md)
+- Object of dimension IDs: `j.Data({ "concept": "UNR", "area": "GR", "year": "2014" })`
+- Array of dimension ID/category ID pairs (alternative to the object form): `j.Data([["concept", "UNR"], ["area", "GR"], ["year", "2014"]])` (source: api.md)
+
+Since version 1.5, `Data()` returns *null* when the dataset has no values (source: api.md).
 
 ## Number of Observations
 
-The `n` property contains the total number of cells in the cube, including empty (missing) values (source: api.md).
+The `n` property contains the total number of cells in the cube, including empty (missing) values (source: api.md). Note: `n` is a property of the JavaScript Toolkit's jsonstat instance, not of the JSON-stat format — the format itself expresses per-dimension category counts via `size`.
 
 ## Related pages
 
